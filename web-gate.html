@@ -34,7 +34,9 @@
             </div>
             <div class="side-menu" id="menu">
                 <div class="side-menu-title">M e n u</div>
-                <div class="close-menu" onclick="closeNavLinks()">X</div>
+                <button class="close-menu" type="button" aria-label="Close menu" onclick="closeNavLinks()">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 2L16 16M16 2L2 16" stroke="#3DF2F2" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
                 <ul>
                     <a href="/" class="link">
                         <li>Home</li>
@@ -59,40 +61,25 @@
 
 
     <div class="webgate-wrapper">
-        <div class="frontend"><a href="assets/frontend.png" class="link">Front-end</a></div>
+        <a class="gate-card frontend" href="assets/frontend.png">
+            <span class="gate-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M8 7L3 13L8 19M18 7L23 13L18 19M15 4L11 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="gate-text"><span class="gate-num">01</span><span class="gate-name-lbl">Front-end</span><span class="gate-sub">what you see &amp; touch</span></span>
+            <svg class="gate-arrow" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11H17M12 5.5L17.5 11L12 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
 
         <div class="line"></div>
-        <div class="backend"> <a href="assets/backend.png" class="link">Back-end </a></div>
+
+        <a class="gate-card backend" href="assets/backend.png">
+            <span class="gate-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><ellipse cx="13" cy="6.5" rx="8" ry="3.5" stroke="currentColor" stroke-width="2"/><path d="M5 6.5V13C5 15 8.6 16.5 13 16.5C17.4 16.5 21 15 21 13V6.5M5 13V19.5C5 21.4 8.6 23 13 23C17.4 23 21 21.4 21 19.5V13" stroke="currentColor" stroke-width="2"/></svg></span>
+            <span class="gate-text"><span class="gate-num">02</span><span class="gate-name-lbl">Back-end</span><span class="gate-sub">what runs behind it</span></span>
+            <svg class="gate-arrow" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11H17M12 5.5L17.5 11L12 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
     </div>
 
-    <div class="star-container"></div>
+    <div class="star-container" data-stars="40"></div>
 
-    <script>
-        function createStars() {
-            const container = document.querySelector('.star-container');
-            const numStars = 40;
-
-            for (let i = 0; i < numStars; i++) {
-                const star = document.createElement('div');
-                star.classList.add('star');
-                star.style.position = 'absolute';
-                star.style.left = Math.random() * 100 + 'vw';
-                star.style.top = Math.random() * 100 + 'vh';
-                container.appendChild(star);
-            }
-        }
-
-        createStars();
-
-
-        function toggleNavLinks() {
-            const menu = document.getElementById('menu');
-            menu.classList.toggle('open');
-        } function closeNavLinks() {
-            const menu = document.getElementById('menu');
-            menu.classList.remove('open');
-        }
-    </script>
+    <script src="galaxy.js"></script>
+    <script src="site.js"></script>
 
 </body>
 
