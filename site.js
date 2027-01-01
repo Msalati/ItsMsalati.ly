@@ -19,6 +19,29 @@
     container.appendChild(frag);
   }
 
+  /* ---------- Star flares: now and then one star blazes for a couple of seconds ---------- */
+  function startStarFlares() {
+    if (reduceMotion) return;
+    var container = document.querySelector('.star-container');
+    if (!container) return;
+
+    function flare() {
+      var stars = container.children;
+      if (!document.hidden && !document.body.classList.contains('menu-open') && stars.length) {
+        var star = stars[Math.floor(Math.random() * stars.length)];
+        var f = document.createElement('div');
+        f.className = 'star-flare';
+        f.style.left = star.style.left;
+        f.style.top = star.style.top;
+        f.innerHTML = '<i class="sf-glow"></i><i class="sf-h"></i><i class="sf-v"></i><i class="sf-d1"></i><i class="sf-d2"></i><i class="sf-core"></i>';
+        f.querySelector('.sf-core').addEventListener('animationend', function () { f.remove(); });
+        container.appendChild(f);
+      }
+      setTimeout(flare, 7000 + Math.random() * 8000); // a calm, occasional rhythm
+    }
+    setTimeout(flare, 3500);
+  }
+
   /* ---------- Shooting stars ---------- */
   function startShootingStars() {
     if (reduceMotion) return;
@@ -135,6 +158,7 @@
 
   function init() {
     createStars();
+    startStarFlares();
     startShootingStars();
     initMenu();
   }

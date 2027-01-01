@@ -1223,3 +1223,67 @@ body:not(.home) .nebula-bg {
     animation: none !important;
   }
 }
+
+/* ---------- Star flare ---------- */
+.star-flare {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  animation: sf-turn 2.6s ease-in-out both;
+}
+.star-flare i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.sf-glow {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0, rgba(170, 255, 255, 0.65) 10%, rgba(61, 242, 242, 0.28) 32%, rgba(61, 242, 242, 0) 70%);
+  animation: sf-bloom 2.6s ease-in-out both;
+}
+.sf-core {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 2px #fff, 0 0 14px 5px rgba(61, 242, 242, 0.9);
+  animation: sf-bloom 2.6s ease-in-out both;
+}
+.sf-h,
+.sf-v,
+.sf-d1,
+.sf-d2 {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(61, 242, 242, 0), rgba(200, 255, 255, 0.95) 50%, rgba(61, 242, 242, 0));
+  animation: sf-spike 2.6s ease-in-out both;
+}
+.sf-h  { width: 84px; margin: -1px 0 0 -42px; --r: 0deg; }
+.sf-v  { width: 84px; margin: -1px 0 0 -42px; --r: 90deg; }
+.sf-d1 { width: 44px; margin: -1px 0 0 -22px; --r: 45deg; height: 1px; }
+.sf-d2 { width: 44px; margin: -1px 0 0 -22px; --r: 135deg; height: 1px; }
+
+@keyframes sf-bloom {
+  0%   { opacity: 0;   transform: scale(0.1); }
+  18%  { opacity: 1;   transform: scale(1.1); }
+  34%  { opacity: 0.75; transform: scale(0.85); }
+  50%  { opacity: 1;   transform: scale(1.05); }
+  100% { opacity: 0;   transform: scale(0.2); }
+}
+@keyframes sf-spike {
+  0%   { opacity: 0; transform: rotate(var(--r)) scaleX(0); }
+  20%  { opacity: 1; transform: rotate(var(--r)) scaleX(1); }
+  36%  { opacity: 0.7; transform: rotate(var(--r)) scaleX(0.78); }
+  52%  { opacity: 1; transform: rotate(var(--r)) scaleX(0.95); }
+  100% { opacity: 0; transform: rotate(var(--r)) scaleX(0.1); }
+}
+@keyframes sf-turn {
+  from { transform: rotate(-8deg); }
+  to   { transform: rotate(14deg); }
+}
